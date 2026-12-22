@@ -232,8 +232,23 @@
     });
   }, { rootMargin: '200px 0px' });
   function start() { vids.forEach(function (v) { io.observe(v); }); }
-  if (document.readyState === 'complete') setTimeout(start, 400);
-  else window.addEventListener('load', function () { setTimeout(start, 400); });
+  /* images first: fetch every picture, then start the heavy videos */
+  function begin() {
+    var left = 1, done = false;
+    function go() { if (!done) { done = true; start(); } }
+    function tick() { if (--left === 0) go(); }
+    document.querySelectorAll('img').forEach(function (i) {
+      if (i.loading === 'lazy') i.loading = 'eager';
+      if (i.complete) return;
+      left++;
+      i.addEventListener('load', tick, { once: true });
+      i.addEventListener('error', tick, { once: true });
+    });
+    tick();
+    setTimeout(go, 20000);
+  }
+  if (document.readyState === 'complete') begin();
+  else window.addEventListener('load', begin);
   document.querySelectorAll('.reel-toggle').forEach(function (b) {
     b.addEventListener('click', function () {
       var box = b.closest('.reel'), v = box.querySelector('video');
