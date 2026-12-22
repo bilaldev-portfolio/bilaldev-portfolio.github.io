@@ -209,6 +209,13 @@
   });
 })();
 
+/* once the page is ready, fetch the remaining pictures on every page */
+(function () {
+  function all() { document.querySelectorAll('img[loading="lazy"]').forEach(function (i) { i.loading = 'eager'; }); }
+  if (document.readyState === 'complete') all();
+  else window.addEventListener('load', all);
+})();
+
 /* lazy background videos */
 (function () {
   var vids = document.querySelectorAll('video[data-src]');
@@ -238,7 +245,6 @@
     function go() { if (!done) { done = true; start(); } }
     function tick() { if (--left === 0) go(); }
     document.querySelectorAll('img').forEach(function (i) {
-      if (i.loading === 'lazy') i.loading = 'eager';
       if (i.complete) return;
       left++;
       i.addEventListener('load', tick, { once: true });
