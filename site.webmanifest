@@ -3,8 +3,8 @@
  "short_name": "Bilal",
  "start_url": "/",
  "display": "standalone",
- "background_color": "#dbe7ec",
- "theme_color": "#dbe7ec",
+ "background_color": "#0B0B0C",
+ "theme_color": "#0B0B0C",
  "icons": [
   {
    "src": "/assets/img/apple-touch-icon.png",
