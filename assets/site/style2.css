@@ -642,3 +642,6 @@ body:has(.film.playing:not(.paused)) :is([class*=fab],a[class*=wa-f]){opacity:0;
 .cover .wall img:nth-child(1){left:22%;top:5%}.cover .wall img:nth-child(2){left:4%;top:35%}.cover .wall img:nth-child(3){left:20%;top:65%}
 @media (max-width:760px){.cover p{display:none}.cover .txt{left:20px;width:50%}.cover .wall{left:46%;right:-22%}.film .ctl{padding:16px 8px 4px;gap:6px}}
 .ticker{align-items:flex-start}
+/* every section that changes colour gets its own breathing room */
+.sec.alt + .sec,.film-sec + .sec,.ticker-sec + .sec{padding-top:clamp(80px,9vw,130px)!important}
+.page-hero + .sec{padding-top:clamp(56px,6.5vw,96px)!important}
